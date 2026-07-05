@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Cerita Kikyy & Sayang 👼🏻🌤️</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #f0f9ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #334155;
+        }
+
+        /* Background Utama Tema Langit Awan */
+        .scrapbook-container {
+            position: relative;
+            width: 100%; height: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #e0f2fe 0%, #bae6fd 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Layar Awal (Trigger Musik) */
+        #coverScreen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        .cover-book {
+            background: #ffffff;
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.2);
+            border: 4px solid #7dd3fc;
+            max-width: 85%;
+        }
+
+        /* Desain Halaman Diari / Kertas Lembaran */
+        .diary-page {
+            position: absolute;
+            width: 90%;
+            height: 80vh;
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.15);
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            overflow-y: auto;
+            animation: sheetTurn 0.5s ease-out forwards;
+            border: 1px solid #e2e8f0;
+        }
+        .diary-page.active {
+            display: flex;
+        }
+
+        /* Judul Halaman */
+        .page-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0369a1;
+            margin-bottom: 15px;
+            background: #f0f9ff;
+            padding: 5px 15px;
+            border-radius: 12px;
+            border: 1px dashed #7dd3fc;
+            text-align: center;
+        }
+
+        /* Isi Teks Surat Panjang */
+        .letter-box {
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: justify;
+            color: #475569;
+            background: #fdfdfd;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Foto & Video */
+        .media-frame {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #f0f9ff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 10px;
+        }
+
+        /* Pemutar Voice Note Imut */
+        .vn-container {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 20px;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .vn-btn {
+            background: #38bdf8;
+            color: white; border: none;
+            padding: 10px 20px; font-weight: bold;
+            border-radius: 15px; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        /* ================= KARTU HUSBU (STIKER LIST) ================= */
+        .husbu-sticker-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .husbu-sticker {
+            background: #fff;
+            border: 2px dashed #93c5fd;
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.01);
+        }
+        .husbu-img {
+            width: 65px; height: 65px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 2px solid #bae6fd;
+            flex-shrink: 0;
+        }
+        .husbu-name {
+            font-size: 14px; font-weight: bold; color: #0369a1; margin-bottom: 2px;
+        }
+        .husbu-text {
+            font-size: 12px; font-style: italic; color: #475569; line-height: 1.4;
+        }
+
+        /* ================= AREA TOMBOL MAAF & ISENG ================= */
+        .action-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 25px;
+        }
+        .btn-action {
+            padding: 14px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        .btn-love {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+        }
+        .btn-love:hover { transform: scale(1.03); }
+        
+        .btn-iseng {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 2px solid #cbd5e1;
+        }
+
+        /* Tombol Navigasi Halaman Bawah */
+        .nav-btn-box {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+        .btn-nav {
+            background: #ffffff;
+            color: #0369a1;
+            border: 2px solid #bae6fd;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.1);
+        }
+
+        @keyframes sheetTurn {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
+<audio id="voiceNote"><source src="suara.mp3" type="audio/mpeg"></audio>
+
+<div class="scrapbook-container">
+
+    <!-- COVER BUKU AWAL -->
+    <div id="coverScreen" onclick="bukaBuku()">
+        <div class="cover-book">
+            <h1 style="font-size: 20px; margin: 0 0 10px 0;">Dear Sayanggg... 🤍</h1>
+            <p style="margin: 0; font-size: 13px;">Buka buku diari kecil dari Kikyy yuk? ✨<br>(Ketuk untuk membuka)</p>
+        </div>
+    </div>
+
+    <!-- HALAMAN 1: SURAT MAAF PANJANG & TULUS -->
+    <div class="diary-page active" id="page0">
+        <div class="page-title">Surat dari Kikyy 📝</div>
+        <div class="letter-box">
+            "Sayanggg... Maafin Kikyyy yaaa... Kikyy tahu beberapa hari ini Kikyy udah bikin sayangg kesal dan ngerasa tidaa nyaman karena sikap Kikyy. Kikyy beneran minta maaf, tidaaa ada sedikit pun niat sengaja buat bikin sayangg sedih atau marah...<br><br>
+            Kikyy bersyukur banget punya sayangg ygg selalu baik, selalu sabar, dan pengertian banget ngadepin sifat Kikyy yggg kadang masih manja dan kekanak-kanakan ini. Pas sayangg cuekin Kikyy kayak gini, rasanya sepi banget dan Kikyy sadar betapa berharganya kehadiran sayangg di sini...<br><br>
+            Kikyy bikin ini murni karena sayang banget sama sayangg dan mau memperbaiki salah Kikyy. Jangan lama-lama cemberutnya ya, Sayang? Kikyy kangen banget becanda lagi sama sayangg... I love you banyaaa banyaaa banyaaa, Sayanggg... 👉👈"
+        </div>
+        <div class="vn-container">
+            <p style="margin: 0 0 10px 0; font-size: 12px; font-weight: bold; color: #0284c7;">👇 Dengerin Suara Kikyy di Sini 👇</p>
+            <button class="vn-btn" id="vnButton" onclick="toggleVoice()">▶ Putar Voice Note</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: MEMORI FOTO & VIDEO -->
+    <div class="diary-page" id="page1">
+        <div class="page-title">Memori Kita 👩‍❤️‍👨</div>
+        <p style="font-size: 12px; margin: 0 0 10px 0; text-align: center;">Kangen banget pas kita lagi seneng-seneng berdua...</p>
+        <img class="media-frame" src="kita.png" alt="Foto Berdua" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500'">
+        <video class="media-frame" id="myVideo" controls onclick="event.stopPropagation()"><source src="video.mp4" type="video/mp4"></video>
+    </div>
+
+    <!-- HALAMAN 3: PASUKAN HUSBU -->
+    <div class="diary-page" id="page2">
+        <div class="page-title">Pesan Para Husbu Kumpul! ☁️</div>
+        <p style="font-size: 11px; margin: 0 0 8px 0; text-align: center;">Mereka ikut turun tangan jagain hubungan kita nii ehee</p>
+        
+        <div class="husbu-sticker-box">
+            <!-- Sylus -->
+            <div class="husbu-sticker">
+                <img class="husbu-img" src="karakter.jpeg" alt="Sylus" onerror="this.src='https://placehold.co/100x100?text=Sylus'">
+                <div>
+                    <div class="husbu-name">Sylus (Lads) 🖤</div>
+                    <div class="husbu-text">" kikyy ini sudah cemas seharian memikirkan kesalahannya. Jadi, bisakah kamu menurunkan egomu dan mendengarkannya? Jangan biarkan dia cemas terus, hm?"</div>
+                </div>
+            </div>
+            <!-- Mikey -->
+            <div class="husbu-sticker">
+                <img class="husbu-img" src="mikey.jpeg" alt="Mikey" onerror="this.src='https://placehold.co/100x100?text=Mikey'">
+                <div>
+                    <div class="husbu-name">Mikey (Ketua Toman) 🏍️</div>
+                    <div class="husbu-text">"Oi, dengerin dulu. Kikyy udah berjuang bikin ini semua demi minta maaf ke kamu tahu. Sebagai ketua Toman, aku minta kamu baikan lagi sama dia!"</div>
+                </div>
+            </div>
+            <!-- Chifuyu -->
+            <div class="husbu-sticker">
+                <img class="husbu-img" src="chifuyu.jpeg" alt="Chifuyu" onerror="this.src='https://placehold.co/100x100?text=Chifuyu'">
+                <div>
+                    <div class="husbu-name">Chifuyu Matsuno (Divisi 1) 🐈</div>
+                    <div class="husbu-text">"Aku tahu situasinya sulit, tapi Kikyy benar-benar tulus mengakui kesalahannya ke kamu. Tolong beri dia kesempatan lagi ya."</div>
+                </div>
+            </div>
+            <!-- Baji -->
+            <div class="husbu-sticker">
+                <img class="husbu-img" src="baji.jpeg" alt="Baji" onerror="this.src='https://placehold.co/100x100?text=Baji'">
+                <div>
+                    <div class="husbu-name">Keisuke Baji (Toman) 🍜</div>
+                    <div class="husbu-text">"Dengar ya, menjaga ikatan itu hal paling penting. Karena Kikyy sudah berani menurunkan gengsinya demi kamu, hargai ketulusannya dan baikanlah."</div>
+                </div>
+            </div>
+            <!-- Mitsuya -->
+            <div class="husbu-sticker">
+                <img class="husbu-img" src="mitsuya.jpeg" alt="Mitsuya" onerror="this.src='https://placehold.co/100x100?text=Mitsuya'">
+                <div>
+                    <div class="husbu-name">Takashi Mitsuya (Divisi 2) 🪡</div>
+                    <div class="husbu-text">"Wajar jika sesekali berselisih paham. Tapi melihat Kikyy meminta maaf secara jujur seperti ini, rasanya kamu sudah tahu apa keputusan terbaik yang harus diambil."</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 4: TOMBOL PILIHAN INTERAKTIF -->
+    <div class="diary-page" id="page3">
+        <div class="page-title">Keputusan di Tangan sayangg🥺👉👈</div>
+        <div style="text-align: center; margin-top: 15px; width: 100%;">
+            <p style="font-size: 14px; color: #475569;">Kikyyy udaaa jujur dan minta maaf dari lubuk hati paling dalam...</p>
+            <p style="font-size: 15px; font-weight: bold; color: #0284c7; margin-top: 10px;">Jadi, sekarang dimaafin gakk nih? 🥰</p>
+            
+            <div class="action-box">
+                <button class="btn-action btn-love" onclick="aksiMaaf()">Iyaaa, Aku Maafin Kikyyy! ❤️</button>
+                <button class="btn-action btn-iseng" id="isengBtn" onclick="aksiIseng()">Gak Mau, Mau Isengin Aja! 😜</button>
+            </div>
+            
+            <h2 id="finalText" style="font-size: 20px; color: #38bdf8; font-family: 'Georgia', serif; margin-top: 30px; display:none;">— yeyyyyyyyyyyyy di maafinn, maacii yaaa sayanggg 🤍—</h2>
+        </div>
+    </div>
+
+    <!-- TOMBOL NAVIGASI HALAMAN -->
+    <div class="nav-btn-box" id="navBox" style="display: none;">
+        <button class="btn-nav" onclick="pindahHalaman(-1)">◀</button>
+        <button class="btn-nav" onclick="pindahHalaman(1)">▶</button>
+    </div>
+
+</div>
+
+<script>
+    let currentPage = 0;
+    const totalPages = 4;
+    let hitunganIseng = 0;
+    let fadeInterval;
+
+    const bgMusic = document.getElementById("bgMusic");
+    const voiceNote = document.getElementById("voiceNote");
+    const myVideo = document.getElementById("myVideo");
+
+    // Mengatur volume standar musik latar
+    bgMusic.volume = 0.5;
+
+    function bukaBuku() {
+        bgMusic.play().catch(e => console.log("Musik jalan"));
+        const cover = document.getElementById("coverScreen");
+        cover.style.opacity = "0";
+        setTimeout(() => {
+            cover.style.display = "none";
+            document.getElementById("navBox").style.display = "flex";
+        }, 500);
+    }
+
+    function pindahHalaman(arah) {
+        // Stop voice note dan video kalau pindah halaman
+        voiceNote.pause();
+        voiceNote.currentTime = 0;
+        myVideo.pause();
+        document.getElementById("vnButton").innerText = "▶ Putar Voice Note";
+        
+        // Mainkan kembali lagu utama saat ganti halaman
+        if (bgMusic.paused) bgMusic.play();
+        aturVolumeLagu(0.5);
+
+        let newPage = currentPage + arah;
+        if (newPage >= 0 && newPage < totalPages) {
+            document.getElementById("page" + currentPage).classList.remove("active");
+            currentPage = newPage;
+            document.getElementById("page" + currentPage).classList.add("active");
+        }
+    }
+
+    // Fungsi transisi volume (fade) lalu PAUSE atau PLAY
+    function aturVolumeLagu(targetVolume, pauseSetelahFade = false) {
+        clearInterval(fadeInterval);
+        
+        // Jika mau membesarkan volume, pastikan lagu di-play dulu
+        if (targetVolume > 0 && bgMusic.paused) {
+            bgMusic.play();
+        }
+
+        fadeInterval = setInterval(() => {
+            if (bgMusic.volume < targetVolume) {
+                bgMusic.volume = Math.min(bgMusic.volume + 0.05, targetVolume);
+            } else if (bgMusic.volume > targetVolume) {
+                bgMusic.volume = Math.max(bgMusic.volume - 0.05, targetVolume);
+            }
+            
+            // Ketika target volume tercapai
+            if (bgMusic.volume === targetVolume) {
+                clearInterval(fadeInterval);
+                if (pauseSetelahFade) {
+                    bgMusic.pause(); // Lagu benar-benar berhenti (pause)
+                }
+            }
+        }, 50); // Kecepatan mengecil/membesar (50ms)
+    }
+
+    // Navigasi Voice Note (Bisa play/pause)
+    function toggleVoice() {
+        const btn = document.getElementById("vnButton");
+        if (voiceNote.paused) {
+            myVideo.pause(); // Matikan video jika sedang menyala
+            voiceNote.play().catch(e => alert("File suara.mp3 belum dimasukkan ke folder!"));
+            btn.innerText = "⏸ Pause Voice Note";
+            
+            // Mengecilkan lagu sampai 0, lalu otomatis PAUSE lagunya
+            aturVolumeLagu(0.0, true); 
+        } else {
+            voiceNote.pause();
+            btn.innerText = "▶ Putar Voice Note";
+            
+            // Memutar kembali lagu dan membesarkan volumenya ke normal
+            aturVolumeLagu(0.5); 
+        }
+    }
+
+    // Event ketika Voice Note selesai berputar otomatis
+    voiceNote.onended = function() {
+        document.getElementById("vnButton").innerText = "▶ Putar Voice Note";
+        aturVolumeLagu(0.5);
+    };
+
+    // Event otomatis untuk mengontrol Video
+    myVideo.onplay = function() {
+        voiceNote.pause(); // Matikan voice note jika menyala
+        document.getElementById("vnButton").innerText = "▶ Putar Voice Note";
+        
+        // Mengecilkan lagu sampai 0, lalu otomatis PAUSE lagunya
+        aturVolumeLagu(0.0, true); 
+    };
+
+    myVideo.onpause = function() {
+        aturVolumeLagu(0.5); // Putar & besarkan lagi saat video di-pause
+    };
+
+    myVideo.onended = function() {
+        aturVolumeLagu(0.5); // Putar & besarkan lagi saat video tamat
+    };
+
+    function aksiMaaf() {
+        alert("Aaaaa maaciii banyaaaa Sayanggg! Kikyyy senenggg bangettt! 😭❤️ Langsung kabarin Kikyy yaaa!");
+        document.getElementById("finalText").style.display = "block";
+    }
+
+    function aksiIseng() {
+        hitunganIseng++;
+        const tombol = document.getElementById("isengBtn");
+        
+        if (hitunganIseng == 1) {
+            tombol.innerText = "Yakin tidaa mau maafin? 🥺";
+            alert("Ih kok diklik sih! Maafin yaa Sayanggg... 👉👈");
+        } else if (hitunganIseng == 2) {
+            tombol.innerText = "Para Husbu bakal sedih lho... 🥺";
+            alert("Tuh dengerin kata Baji, Kikyy udah nurunin ego demi kamu. Maafin Kikyyy");
+        } else {
+            tombol.innerText = "Yaudah deh klik tombol atas aja mending! 😜";
+            alert("Gabisaaa! Harus dimaafin pokonyaaa bwaahahaha! ❤️");
+            hitunganIseng = 0;
+        }
+    }
+</script>
+
+</body>
+</html>
